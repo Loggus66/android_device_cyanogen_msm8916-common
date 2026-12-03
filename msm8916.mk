@@ -143,10 +143,19 @@ PRODUCT_PACKAGES += \
     init.qcom.bt.sh
 
 # IRQ balance
+PRODUCT_PACKAGES += \
+    msm_irqbalance
+
 ifeq ($(TARGET_BOARD_PLATFORM_VARIANT),msm8939)
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/msm_irqbalance.conf:$(TARGET_COPY_OUT_VENDOR)/etc/msm_irqbalance.conf
 endif
+
+# QMI framework and remote storage
+PRODUCT_PACKAGES += \
+    libqmi_common_so \
+    libqmi_csi \
+    rmt_storage
 
 # IRSC
 PRODUCT_COPY_FILES += \
