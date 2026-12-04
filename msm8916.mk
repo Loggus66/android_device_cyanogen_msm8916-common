@@ -154,6 +154,8 @@ endif
 # QMI framework and remote storage
 PRODUCT_PACKAGES += \
     libqmi_common_so \
+    libqmi_encdec \
+    libsmemlog \
     libqmi_csi \
     rmt_storage
 

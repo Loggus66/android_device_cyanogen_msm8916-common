@@ -25,6 +25,42 @@ include $(BUILD_SHARED_LIBRARY)
 include $(CLEAR_VARS)
 
 LOCAL_SRC_FILES := \
+	qmi_idl_accessor.c \
+	qmi_idl_lib.c
+
+LOCAL_C_INCLUDES := $(LOCAL_PATH)/include
+LOCAL_MODULE := libqmi_encdec
+LOCAL_MODULE_TAGS := optional
+LOCAL_MODULE_OWNER := qti
+LOCAL_VENDOR_MODULE := true
+LOCAL_MULTILIB := both
+LOCAL_CFLAGS := \
+	-fno-short-enums \
+	-Wall \
+	-Werror \
+	-Wno-unused-parameter
+
+include $(BUILD_SHARED_LIBRARY)
+
+include $(CLEAR_VARS)
+
+LOCAL_SRC_FILES := smem_log.c
+LOCAL_C_INCLUDES := $(LOCAL_PATH)/include
+LOCAL_MODULE := libsmemlog
+LOCAL_MODULE_TAGS := optional
+LOCAL_MODULE_OWNER := qti
+LOCAL_VENDOR_MODULE := true
+LOCAL_MULTILIB := both
+LOCAL_CFLAGS := \
+	-Wall \
+	-Werror \
+	-Wno-unused-parameter
+
+include $(BUILD_SHARED_LIBRARY)
+
+include $(CLEAR_VARS)
+
+LOCAL_SRC_FILES := \
 	qmi_csi_common.c \
 	qmi_csi_target.c \
 	qmi_csi_xport_ipc_router.c
