@@ -154,10 +154,20 @@ endif
 # QMI framework and remote storage
 PRODUCT_PACKAGES += \
     libqmi_common_so \
+    libqmi_cci \
+    libnetmgr \
+    libdsi_netctrl \
+    netmgrd \
     libqmi_encdec \
     libsmemlog \
     libqmi_csi \
     rmt_storage
+
+# Thermal
+PRODUCT_PACKAGES += \
+    libthermalclient \
+    libthermalioctl \
+    thermal-engine
 
 # IRSC
 PRODUCT_COPY_FILES += \

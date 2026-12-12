@@ -78,7 +78,7 @@ LOCAL_SRC_FILES := \
     hal/utils/platform_lib_abstractions/loc_pla/src/platform_lib_property_service.cpp \
     hal/utils/platform_lib_abstractions/loc_pla/src/platform_lib_sched_policy.cpp \
     hal/utils/platform_lib_abstractions/loc_pla/src/platform_lib_time.cpp
-LOCAL_HEADER_LIBRARIES := libgps.utils_headers libloc_stub_headers
+LOCAL_HEADER_LIBRARIES := libgps.utils_headers libloc_pla_headers libloc_stub_headers
 LOCAL_CFLAGS := $(GNSS_IDO_CFLAGS)
 include $(BUILD_SHARED_LIBRARY)
 
@@ -100,7 +100,7 @@ LOCAL_SRC_FILES := \
     hal/utils/MsgTask.cpp \
     hal/utils/loc_misc_utils.cpp \
     hal/utils/loc_nmea.cpp
-LOCAL_HEADER_LIBRARIES := libloc_pla_headers liblocation_api_headers
+LOCAL_HEADER_LIBRARIES := libgps.utils_headers libloc_pla_headers liblocation_api_headers
 LOCAL_CFLAGS := $(GNSS_IDO_CFLAGS)
 LOCAL_LDFLAGS := -Wl,--export-dynamic
 include $(BUILD_SHARED_LIBRARY)
@@ -113,7 +113,7 @@ LOCAL_SHARED_LIBRARIES := libutils libcutils libgps.utils libdl liblog
 LOCAL_SRC_FILES := \
     hal/location/LocationAPI.cpp \
     hal/location/LocationAPIClientBase.cpp
-LOCAL_HEADER_LIBRARIES := libloc_pla_headers libgps.utils_headers
+LOCAL_HEADER_LIBRARIES := libloc_pla_headers libgps.utils_headers liblocation_api_headers
 LOCAL_CFLAGS := $(GNSS_IDO_CFLAGS)
 include $(BUILD_SHARED_LIBRARY)
 
@@ -138,7 +138,7 @@ LOCAL_C_INCLUDES := \
     $(GNSS_IDO_PATH)/hal/core/data-items \
     $(GNSS_IDO_PATH)/hal/core/data-items/common \
     $(GNSS_IDO_PATH)/hal/core/observer
-LOCAL_HEADER_LIBRARIES := libgps.utils_headers libloc_pla_headers liblocation_api_headers
+LOCAL_HEADER_LIBRARIES := libgps.utils_headers libloc_core_headers libloc_pla_headers liblocation_api_headers
 LOCAL_CFLAGS := $(GNSS_IDO_CFLAGS)
 include $(BUILD_SHARED_LIBRARY)
 
@@ -152,6 +152,7 @@ LOCAL_SRC_FILES := \
     hal/gnss/GnssAdapter.cpp \
     hal/gnss/Agps.cpp \
     hal/gnss/XtraSystemStatusObserver.cpp
+LOCAL_C_INCLUDES := $(GNSS_IDO_PATH)/hal/gnss
 LOCAL_HEADER_LIBRARIES := libgps.utils_headers libloc_core_headers libloc_pla_headers liblocation_api_headers
 LOCAL_CFLAGS := $(GNSS_IDO_CFLAGS)
 include $(BUILD_SHARED_LIBRARY)
@@ -166,12 +167,15 @@ LOCAL_SHARED_LIBRARIES := \
     liblog \
     libqmi_cci \
     libqmi_common_so \
-    libgps.utils \
     libdsi_netctrl \
-    libqmiservices \
+    libgps.utils \
+    libdl \
     libloc_pla
-LOCAL_SRC_FILES := loc_api/ds_api/ds_client.c
-LOCAL_HEADER_LIBRARIES := libgnss_ido_vendor_headers libgps.utils_headers libloc_pla_headers
+LOCAL_SRC_FILES := \
+    loc_api/ds_api/ds_client.c \
+    loc_api/ds_api/data_common_v01.c \
+    loc_api/ds_api/wireless_data_service_v01.c
+LOCAL_HEADER_LIBRARIES := libgnss_ido_vendor_headers libgps.utils_headers libloc_ds_api_headers libloc_pla_headers
 LOCAL_CFLAGS := $(GNSS_IDO_CFLAGS)
 LOCAL_LDFLAGS := -Wl,--export-dynamic
 include $(BUILD_SHARED_LIBRARY)
@@ -200,6 +204,7 @@ LOCAL_HEADER_LIBRARIES := \
     libgnss_ido_vendor_headers \
     libloc_core_headers \
     libgps.utils_headers \
+    libloc_api_v02_headers \
     libloc_ds_api_headers \
     libloc_pla_headers \
     liblocation_api_headers

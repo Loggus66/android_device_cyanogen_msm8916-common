@@ -88,4 +88,43 @@ LOCAL_CFLAGS := \
 
 include $(BUILD_SHARED_LIBRARY)
 
+include $(CLEAR_VARS)
+
+LOCAL_SRC_FILES := \
+	qmi_cci_common.c \
+	qmi_cci_target.c \
+	qmi_cci_xport_ipc_router.c \
+	qmi_cci_xport_qmuxd.c \
+	qmi_cci_qmux_compat.c
+
+LOCAL_C_INCLUDES := \
+	$(LOCAL_PATH)/include \
+	$(LOCAL_PATH)/include/linux
+LOCAL_SHARED_LIBRARIES := \
+	libcutils \
+	libutils \
+	libqmi_encdec \
+	liblog \
+	libsmemlog \
+	libdl
+
+LOCAL_HEADER_LIBRARIES := liblog_headers
+LOCAL_MODULE := libqmi_cci
+LOCAL_MODULE_TAGS := optional
+LOCAL_MODULE_OWNER := qti
+LOCAL_VENDOR_MODULE := true
+LOCAL_MULTILIB := both
+LOCAL_CFLAGS := \
+	-DQMI_FW_ADB_LOG \
+	-DQMI_FW_ANDROID \
+	-DQCCI_OVER_QMUX \
+	-DQMI_CCI_ANDROID \
+	-DFEATURE_QMI_ANDROID \
+	-fno-short-enums \
+	-Wall \
+	-Werror \
+	-Wno-unused-parameter
+
+include $(BUILD_SHARED_LIBRARY)
+
 endif
